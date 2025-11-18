@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="all.css">
+    <title>🐶狗狗年齡計算機</title>
+
+  </head>
+  <body>
+    <div class="container">
+      <h1>🐶 狗狗年齡計算機</h1>
+
+      <label for="dogName">狗狗名字</label>
+      <input type="text" id="dogName" placeholder="請輸入狗狗名字" />
+
+      <label for="birthday">狗狗生日</label>
+      <input type="date" id="birthday" />
+
+      <button onclick="calculateAge()">點我換算</button>
+
+      <div id="result" class="result"></div>
+
+      <div class="record-section">
+        <div class="record-header" onclick="toggleRecordList()">
+          查詢紀錄 <span id="arrow">▼</span>
+        </div>
+        <div id="recordList" class="record-list"></div>
+      </div>
+      <div class="small-note">愛護狗狗，人人有責 ✊</div>
+    </div>
+  
+  <script src="all.js"></script>
+  </body>
+</html>
