@@ -1,6 +1,8 @@
+/* 全域盒模型，確保 width:100% 行為一致 */
 * {
   box-sizing: border-box;
 }
+
 body {
   font-family: "Microsoft JhengHei", sans-serif;
   background: #fff5f7;
@@ -28,15 +30,19 @@ label {
   font-weight: bold;
 }
 
+/* 統一 input 與 button 的盒模型與尺寸，並在手機上強制統一高度 */
 input[type="text"],
 input[type="date"],
 button {
   width: 100%;
-  box-sizing: border-box;
   display: block;
   padding: 10px 12px;
   border-radius: 10px;
   font-size: 16px;
+  line-height: 1.2;
+  -webkit-appearance: none; /* 去除 mobile 預設樣式 */
+  appearance: none;
+  box-sizing: border-box;
 }
 
 input[type="text"],
@@ -52,6 +58,30 @@ button {
   font-weight: 800;
   border-radius: 12px;
   cursor: pointer;
+}
+
+/* 手機特別調整：強制相同高度（可視覺上一致） */
+@media (max-width: 480px) {
+  input[type="text"],
+  input[type="date"],
+  button {
+    height: 48px; /* 指定相同高度，避免 mobile UA 影響 */
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* 針對 iOS/Android date picker 圖示，確保不改變外寬或顯示問題 */
+/* 仍保留 picker，僅移除內建的額外外觀影響 */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  opacity: 0.9;
+  cursor: pointer;
+  background: transparent; /* 保持透明，避免覆蓋 padding */
 }
 
 .result {
